@@ -8,6 +8,7 @@ import logo from "./assets/stemma.svg";
 import bg from "./assets/wallpaper.webp";
 import exampleText from "./assets/example.dasf?raw";
 import "./App.css";
+import DasfDocsViewer from "./dasf/DasfDocsViewer";
 import {
   BackgroundImage,
   Button,
@@ -18,7 +19,6 @@ import {
   Paper,
   Space,
   Stack,
-  Transition,
 } from "@mantine/core";
 import {
   getHotkeyHandler,
@@ -98,90 +98,86 @@ function App() {
   };
 
   return (
-    <BackgroundImage src={bg}>
-      <Paper px={12} radius={0} h={50}>
-        <Flex gap={24} h={"100%"} align={"center"}>
-          <Image fit={"contain"} h={36} w={36} src={logo} />
-          <Group>
-            <FileButton onChange={handleFileChange} accept=".dasf">
-              {(props) => (
-                <Button color={"gray.1"} variant={"transparent"} {...props}>
-                  Upload .dasf
-                </Button>
-              )}
-            </FileButton>
-            <Button
-              color={"gray.1"}
-              variant={"transparent"}
-              disabled={!rawText}
-              onClick={handleDownload}
-            >
-              Download
-            </Button>
-            <Button
-              color={"gray.1"}
-              variant={"transparent"}
-              onClick={() => {
-                setRawText(exampleText);
-              }}
-            >
-              Use example
-            </Button>
-            <Button
-              onClick={() => docsHandler.toggle()}
-              color={"gray.1"}
-              variant={"transparent"}
-              title={"work in progress"}
-              disabled
-            >
-              {docsOpened ? "Hide" : "Show"} docs
-            </Button>
-          </Group>
-        </Flex>
-      </Paper>
-      <div
-        onKeyDown={getHotkeyHandler([
-          [
-            "ctrl + S",
-            () => {
-              handleDownload();
-            },
-            { preventDefault: true },
-          ],
-        ])}
-        className="app-container"
-      >
-        <Stack gap={0} className="editor-pane">
-          <Space h={16} />
-          <DasfEditor value={rawText} onChange={setRawText} />
-        </Stack>
-        <Stack gap={0} className="viewer-pane">
-          <Transition mounted={docsOpened}>
-            {(styles) => (
-              <Paper radius={8} mb={10} style={styles} h={100}></Paper>
-            )}
-          </Transition>
-
-          {error ? (
-            <div className="error-message">{error}</div>
-          ) : parsedDoc.doc ? (
-            <DasfViewer
-              doc={parsedDoc.doc}
-              title={parsedDoc.title || "DASF Document"}
-            />
-          ) : (
-            <div className={"center"}>
-              <div>
-                <img alt={"Logo DASF"} src={lettering} />
-                <div className={"courtesy-message"}>
-                  Open a .DASF file to start
+    <>
+      <BackgroundImage src={bg}>
+        <Paper px={12} radius={0} h={50}>
+          <Flex gap={24} h={"100%"} align={"center"}>
+            <Image fit={"contain"} h={36} w={36} src={logo} />
+            <Group>
+              <FileButton onChange={handleFileChange} accept=".dasf">
+                {(props) => (
+                  <Button color={"gray.1"} variant={"transparent"} {...props}>
+                    Upload .dasf
+                  </Button>
+                )}
+              </FileButton>
+              <Button
+                color={"gray.1"}
+                variant={"transparent"}
+                disabled={!rawText}
+                onClick={handleDownload}
+              >
+                Download
+              </Button>
+              <Button
+                color={"gray.1"}
+                variant={"transparent"}
+                onClick={() => {
+                  setRawText(exampleText);
+                }}
+              >
+                Use example
+              </Button>
+              <Button
+                onClick={() => docsHandler.toggle()}
+                color={"gray.1"}
+                variant={"transparent"}
+                title={"work in progress"}
+              >
+                {docsOpened ? "Hide" : "Show"} docs
+              </Button>
+            </Group>
+          </Flex>
+        </Paper>
+        <div
+          onKeyDown={getHotkeyHandler([
+            [
+              "ctrl + S",
+              () => {
+                handleDownload();
+              },
+              { preventDefault: true },
+            ],
+          ])}
+          className="app-container"
+        >
+          <Stack gap={0} className="editor-pane">
+            <Space h={16} />
+            <DasfEditor value={rawText} onChange={setRawText} />
+          </Stack>
+          <Stack gap={0} className="viewer-pane">
+            {error ? (
+              <div className="error-message">{error}</div>
+            ) : parsedDoc.doc ? (
+              <DasfViewer
+                doc={parsedDoc.doc}
+                title={parsedDoc.title || "DASF Document"}
+              />
+            ) : (
+              <div className={"center"}>
+                <div>
+                  <img alt={"Logo DASF"} src={lettering} />
+                  <div className={"courtesy-message"}>
+                    Open a .DASF file to start
+                  </div>
                 </div>
               </div>
-            </div>
-          )}
-        </Stack>
-      </div>
-    </BackgroundImage>
+            )}
+          </Stack>
+        </div>
+      </BackgroundImage>
+      <DasfDocsViewer opened={docsOpened} onClose={docsHandler.close} />
+    </>
   );
 }
 
