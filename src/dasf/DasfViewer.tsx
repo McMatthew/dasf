@@ -102,6 +102,7 @@ const resolveInterface = (
           description: `Error: Could not resolve ${prop.type}`,
         };
       }
+      // @ts-ignore
       resolved = resolved[key] as DasfInterface | DasfJsonPayloadProperty;
     }
     return { ...prop, ...(resolved as object) };

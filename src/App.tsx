@@ -6,6 +6,7 @@ import type { DasfDocument } from "./dasf/types";
 import lettering from "./assets/lettering.svg";
 import logo from "./assets/stemma.svg";
 import bg from "./assets/wallpaper.webp";
+import exampleText from "./assets/example.dasf?raw";
 import "./App.css";
 import {
   BackgroundImage,
@@ -121,9 +122,7 @@ function App() {
               color={"gray.1"}
               variant={"transparent"}
               onClick={() => {
-                fetch("./example.dasf").then(async (res) => {
-                  setRawText(await res.text());
-                });
+                setRawText(exampleText);
               }}
             >
               Use example
